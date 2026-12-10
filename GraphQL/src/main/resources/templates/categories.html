@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GraphQL Store - Quản lý danh mục</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="nav">
+	<a class="brand" th:href="@{/}">GraphQL <span>Store</span></a>
+	<div class="links">
+		<a th:href="@{/}">Trang chủ</a>
+		<a th:href="@{/admin/products}">Quản lý sản phẩm</a>
+		<a class="active" th:href="@{/admin/categories}">Quản lý danh mục</a>
+	</div>
+</nav>
+
+<main class="wrap">
+	<div id="alert" class="alert" style="display:none"></div>
+
+	<section class="card">
+		<div class="table-head">
+			<div>
+				<h2 id="formTitle">Thêm danh mục mới</h2>
+				<p class="sub">GraphQL mutations: <code>createCategory</code>, <code>updateCategory</code></p>
+			</div>
+		</div>
+		<form id="categoryForm" autocomplete="off">
+			<div class="form-grid">
+				<label class="field">
+					<span>Tên danh mục</span>
+					<input id="categoryName" type="text" placeholder="Ví dụ: Điện thoại" required>
+				</label>
+				<label class="field">
+					<span>Icon</span>
+					<input id="icon" type="text" placeholder="Ví dụ: phone, laptop, headphones">
+				</label>
+				<div class="form-actions field-wide">
+					<button id="btnSubmit" class="btn btn-primary" type="submit">Thêm mới</button>
+					<button id="btnCancel" class="btn btn-ghost" type="button" style="display:none">Hủy</button>
+				</div>
+			</div>
+		</form>
+	</section>
+
+	<section class="card">
+		<div class="table-head">
+			<div>
+				<h2>Danh sách danh mục</h2>
+				<p class="sub" id="summary">Đang tải...</p>
+			</div>
+			<div class="toolbar">
+				<input id="search" type="search" placeholder="Tìm theo tên danh mục...">
+				<button id="btnSearch" class="btn btn-primary btn-sm" type="button">Tìm kiếm</button>
+				<button id="btnRefresh" class="btn btn-ghost btn-sm" type="button">Làm mới</button>
+			</div>
+		</div>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th style="width:70px">ID</th>
+						<th>Tên danh mục</th>
+						<th>Icon</th>
+						<th style="width:150px">Thao tác</th>
+					</tr>
+				</thead>
+				<tbody id="tbody">
+					<tr><td colspan="4" class="empty">Đang tải...</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div id="pagination" class="pagination"></div>
+	</section>
+</main>
+
+<script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/categories.js}"></script>
+</body>
+</html>

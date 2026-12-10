@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GraphQL Store - Quản lý sản phẩm</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="nav">
+	<a class="brand" th:href="@{/}">GraphQL <span>Store</span></a>
+	<div class="links">
+		<a th:href="@{/}">Trang chủ</a>
+		<a class="active" th:href="@{/admin/products}">Quản lý sản phẩm</a>
+		<a th:href="@{/admin/categories}">Quản lý danh mục</a>
+	</div>
+</nav>
+
+<main class="wrap">
+	<div id="alert" class="alert" style="display:none"></div>
+
+	<section class="card">
+		<div class="table-head">
+			<div>
+				<h2 id="formTitle">Thêm sản phẩm mới</h2>
+				<p class="sub">GraphQL mutations: <code>createProduct</code>, <code>updateProduct</code></p>
+			</div>
+		</div>
+		<form id="productForm" autocomplete="off">
+			<div class="form-grid">
+				<label class="field">
+					<span>Tên sản phẩm</span>
+					<input id="productName" type="text" placeholder="Ví dụ: iPhone 15 Pro Max" required>
+				</label>
+				<label class="field">
+					<span>Danh mục</span>
+					<select id="categoryId" required></select>
+				</label>
+				<label class="field">
+					<span>Đơn giá (₫)</span>
+					<input id="unitPrice" type="number" min="0" step="1000" placeholder="25990000" required>
+				</label>
+				<label class="field">
+					<span>Số lượng</span>
+					<input id="quantity" type="number" min="0" step="1" placeholder="20" required>
+				</label>
+				<label class="field">
+					<span>Giảm giá (%)</span>
+					<input id="discount" type="number" min="0" max="100" step="0.5" value="0">
+				</label>
+				<label class="field">
+					<span>Trạng thái</span>
+					<select id="status">
+						<option value="1">Đang bán</option>
+						<option value="0">Ngừng bán</option>
+					</select>
+				</label>
+				<label class="field field-wide">
+					<span>Ảnh (URL)</span>
+					<input id="images" type="text" placeholder="https://...">
+				</label>
+				<label class="field field-wide">
+					<span>Mô tả</span>
+					<textarea id="description" rows="3" placeholder="Mô tả sản phẩm" required></textarea>
+				</label>
+				<div class="form-actions field-wide">
+					<button id="btnSubmit" class="btn btn-primary" type="submit">Thêm mới</button>
+					<button id="btnCancel" class="btn btn-ghost" type="button" style="display:none">Hủy</button>
+				</div>
+			</div>
+		</form>
+	</section>
+
+	<section class="card">
+		<div class="table-head">
+			<div>
+				<h2>Danh sách sản phẩm</h2>
+				<p class="sub" id="summary">Đang tải...</p>
+			</div>
+			<div class="toolbar">
+				<input id="search" type="search" placeholder="Tìm theo tên sản phẩm...">
+				<button id="btnSearch" class="btn btn-primary btn-sm" type="button">Tìm kiếm</button>
+				<button id="btnRefresh" class="btn btn-ghost btn-sm" type="button">Làm mới</button>
+			</div>
+		</div>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th style="width:70px">ID</th>
+						<th>Tên sản phẩm</th>
+						<th>Danh mục</th>
+						<th>Giá bán</th>
+						<th>SL</th>
+						<th>Giảm</th>
+						<th>Trạng thái</th>
+						<th style="width:150px">Thao tác</th>
+					</tr>
+				</thead>
+				<tbody id="tbody">
+					<tr><td colspan="8" class="empty">Đang tải...</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<div id="pagination" class="pagination"></div>
+	</section>
+</main>
+
+<script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/products.js}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>GraphQL Store - Trang chủ</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav class="nav">
+	<a class="brand" th:href="@{/}">GraphQL <span>Store</span></a>
+	<div class="links">
+		<a class="active" th:href="@{/}">Trang chủ</a>
+		<a th:href="@{/admin/products}">Quản lý sản phẩm</a>
+		<a th:href="@{/admin/categories}">Quản lý danh mục</a>
+	</div>
+</nav>
+
+<main class="wrap">
+	<div id="alert" class="alert" style="display:none"></div>
+
+	<section class="hero">
+		<h1>Cửa hàng của bạn</h1>
+		<p>Toàn bộ dữ liệu bên dưới được tải bằng AJAX từ GraphQL API <code>/graphql</code> và render trực tiếp trên giao diện Thymeleaf.</p>
+	</section>
+
+	<section class="panel">
+		<div class="section-head">
+			<div>
+				<h2>Sản phẩm giá từ thấp đến cao</h2>
+				<p class="sub">Sắp xếp theo đơn giá tăng dần &middot; query <code>productsSortedByPrice</code></p>
+			</div>
+			<button id="btnReload" class="btn btn-ghost btn-sm" type="button">Làm mới</button>
+		</div>
+		<div id="priceProducts" class="product-grid">
+			<div class="empty">Đang tải sản phẩm...</div>
+		</div>
+	</section>
+
+	<section class="panel">
+		<div class="section-head">
+			<div>
+				<h2>Sản phẩm theo danh mục</h2>
+				<p class="sub">Chọn danh mục để xem tất cả sản phẩm &middot; query <code>productsByCategory</code></p>
+			</div>
+			<label class="select-wrap">
+				<span>Danh mục</span>
+				<select id="categorySelect">
+					<option value="">Đang tải...</option>
+				</select>
+			</label>
+		</div>
+		<div id="categoryProducts" class="product-grid">
+			<div class="empty">Đang tải danh mục...</div>
+		</div>
+	</section>
+</main>
+
+<script th:src="@{/js/jquery-3.7.1.min.js}"></script>
+<script th:src="@{/js/app.js}"></script>
+<script th:src="@{/js/home.js}"></script>
+</body>
+</html>
